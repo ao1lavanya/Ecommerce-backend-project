@@ -1,0 +1,39 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Products {
+  product_id                 String  @id @default(uuid())
+  product_title              String
+  product_description        String
+  product_category           String
+  product_price              String
+  product_discountPercentage String
+  product_rating             String
+  product_stock              String
+  product_tags               String
+  product_brand              String
+  product_sku                String
+  product_weight             String
+  product_dimentions         Json
+  product_thumbnail          String
+  review  Reviews[]
+}
+
+model Reviews {
+  review_id      String   @id @default(uuid())
+  review_rating  String
+  review_comment String
+  reviewerName   String
+  reviewerEmail  String
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  product_id String 
+  product Products @relation(fields:[product_id],references:[product_id])
+}
